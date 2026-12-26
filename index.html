@@ -107,6 +107,7 @@
       'ENTER VR',
       'ENTER AR',
       'START AR',
+      'STOP AR',
       'VR NOT SUPPORTED',
       'AR NOT SUPPORTED',
       'WEBXR NEEDS HTTPS',
@@ -116,14 +117,14 @@
       if (!el || (el.tagName !== 'BUTTON' && el.tagName !== 'A')) return false;
       if (el.id === 'VRButton' || el.id === 'ARButton') return true;
       const text = (el.textContent || '').trim().toUpperCase();
-      return XR_LABELS.has(text) || text.includes('WEBXR');
+      return XR_LABELS.has(text) || text.includes('WEBXR') || text.includes(' AR');
     }
 
     function positionXRButton(el) {
       Object.assign(el.style, {
         position: 'fixed',
-        top: '88px',
-        right: '20px',
+        top: '88px',        // keeps it below "ESTIMATED PACKAGE"
+        right: '16px',
         bottom: 'auto',
         left: 'auto',
         transform: 'none',
@@ -131,23 +132,24 @@
         padding: '8px 14px',
         borderRadius: '999px',
         fontSize: '11px',
-        zIndex: '9999',
+        zIndex: '99999',    // stays above UI panels
       });
     }
 
-    function findAndMove() {
-      const btn = [...document.querySelectorAll('button, a')].find(isXRButton);
-      if (!btn) return false;
-      positionXRButton(btn);
-      return true;
+    function applyFix() {
+      document.querySelectorAll('button, a').forEach((el) => {
+        if (isXRButton(el)) positionXRButton(el);
+      });
     }
 
-    if (!findAndMove()) {
-      const observer = new MutationObserver(() => {
-        if (findAndMove()) observer.disconnect();
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-    }
+    applyFix();
+    const observer = new MutationObserver(applyFix);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+    });
   })();
 </script>
   </body>
