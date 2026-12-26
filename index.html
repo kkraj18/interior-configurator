@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Living Room Finish Configurator | Karthikeyan</title>
+
+    <script type="module" crossorigin src="./assets/index-TJAoqm7J.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CNGLvSzE.css">
+  </head>
+  <style>
+  /* Move Three.js WebXR / "WEBXR NEEDS HTTPS" button to top-right */
+  #VRButton,
+  #ARButton {
+    position: fixed !important;
+    top: 16px !important;
+    right: 16px !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: auto !important;
+    min-width: 110px !important;
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    z-index: 9999 !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Compact sizing for mobile screens */
+  @media (max-width: 640px) {
+    #VRButton,
+    #ARButton {
+      top: 10px !important;
+      right: 10px !important;
+      min-width: auto !important;
+      padding: 6px 10px !important;
+      font-size: 10px !important;
+    }
+  }
+</style>
+  <body>
+    <header class="top-bar">
+      <div>
+        <h1>Skyline 3BHK — Living Room Configurator</h1>
+        <p>Tap finishes to preview materials, lighting, and estimated upgrade cost</p>
+      </div>
+      <div class="price-card">
+        <span class="price-label">Estimated Package</span>
+        <strong id="totalPrice">₹0 (Standard)</strong>
+      </div>
+    </header>
+
+    <div class="camera-bar">
+      <button class="cam-btn active" data-view="overview">Overview</button>
+      <button class="cam-btn" data-view="sofa">Sofa View</button>
+      <button class="cam-btn" data-view="tv">TV Wall</button>
+    </div>
+
+    <button id="drawerToggle" class="drawer-toggle" type="button">
+      Customize Finishes ▲
+    </button>
+
+    <aside id="ui" class="config-panel">
+      <div class="group">
+        <h3>Flooring</h3>
+        <div class="options" data-category="floor">
+          <button class="opt-btn active" data-value="marble">Italian Marble</button>
+          <button class="opt-btn" data-value="oak">Warm Oak Wood</button>
+          <button class="opt-btn" data-value="tile">Matte Slate Tile</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Wall Palette</h3>
+        <div class="options" data-category="wall">
+          <button class="opt-btn active" data-value="ivory">Warm Ivory</button>
+          <button class="opt-btn" data-value="sage">Muted Sage</button>
+          <button class="opt-btn" data-value="charcoal">Gallery Charcoal</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Sofa Fabric</h3>
+        <div class="options" data-category="sofa">
+          <button class="opt-btn active" data-value="linen">Sand Linen</button>
+          <button class="opt-btn" data-value="navy">Royal Navy</button>
+          <button class="opt-btn" data-value="terracotta">Terracotta</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Lighting Mood</h3>
+        <div class="options" data-category="mood">
+          <button class="opt-btn active" data-value="day">Daylight</button>
+          <button class="opt-btn" data-value="evening">Warm Evening</button>
+          <button class="opt-btn" data-value="night">Cozy Night</button>
+        </div>
+      </div>
+
+      <button id="resetBtn" class="reset-btn">Reset to Standard</button>
+    </aside>
+
+<script>
+  (() => {
+    const XR_LABELS = new Set([
+      'ENTER VR',
+      'ENTER AR',
+      'START AR',
+      'VR NOT SUPPORTED',
+      'AR NOT SUPPORTED',
+      'WEBXR NEEDS HTTPS',
+    ]);
+
+    function isXRButton(el) {
+      if (!el || (el.tagName !== 'BUTTON' && el.tagName !== 'A')) return false;
+      if (el.id === 'VRButton' || el.id === 'ARButton') return true;
+      const text = (el.textContent || '').trim().toUpperCase();
+      return XR_LABELS.has(text) || text.includes('WEBXR');
+    }
+
+    function positionXRButton(el) {
+      Object.assign(el.style, {
+        position: 'fixed',
+        top: '88px',
+        right: '20px',
+        bottom: 'auto',
+        left: 'auto',
+        transform: 'none',
+        width: 'auto',
+        padding: '8px 14px',
+        borderRadius: '999px',
+        fontSize: '11px',
+        zIndex: '9999',
+      });
+    }
+
+    function findAndMove() {
+      const btn = [...document.querySelectorAll('button, a')].find(isXRButton);
+      if (!btn) return false;
+      positionXRButton(btn);
+      return true;
+    }
+
+    if (!findAndMove()) {
+      const observer = new MutationObserver(() => {
+        if (findAndMove()) observer.disconnect();
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  })();
+</script>
+  </body>
+</html>
