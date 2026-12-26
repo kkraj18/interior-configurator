@@ -120,28 +120,49 @@
       return XR_LABELS.has(text) || text.includes('WEBXR') || text.includes(' AR');
     }
 
-    function positionXRButton(el) {
-      el.style.setProperty('position', 'fixed', 'important');
-      el.style.setProperty('top', '96px', 'important');
-      el.style.setProperty('right', '16px', 'important');
-      el.style.setProperty('bottom', 'auto', 'important');
-      el.style.setProperty('left', 'auto', 'important');
-      el.style.setProperty('transform', 'none', 'important');
-      el.style.setProperty('width', 'auto', 'important');
-      el.style.setProperty('padding', '8px 14px', 'important');
-      el.style.setProperty('border-radius', '999px', 'important');
-      el.style.setProperty('font-size', '11px', 'important');
-      el.style.setProperty('z-index', '99999', 'important');
+    function findPackageCard() {
+      const candidates = document.querySelectorAll('div, section, aside');
+      for (const el of candidates) {
+        if ((el.textContent || '').includes('ESTIMATED PACKAGE')) {
+          const rect = el.getBoundingClientRect();
+          // pick the compact card box, not the full-screen wrapper
+          if (rect.width > 80 && rect.width < 360 && rect.height > 30 && rect.height < 160) {
+            return rect;
+          }
+        }
+      }
+      return null;
     }
 
-    function applyFix() {
+    function alignXRButton() {
+      const cardRect = findPackageCard();
+      const topPx = cardRect ? Math.round(cardRect.bottom + 10) : 96;
+      const rightPx = cardRect
+        ? Math.max(12, Math.round(window.innerWidth - cardRect.right))
+        : 16;
+
       document.querySelectorAll('button, a').forEach((el) => {
-        if (isXRButton(el)) positionXRButton(el);
+        if (!isXRButton(el)) return;
+        el.style.setProperty('position', 'fixed', 'important');
+        el.style.setProperty('top', `${topPx}px`, 'important');
+        el.style.setProperty('right', `${rightPx}px`, 'important');
+        el.style.setProperty('bottom', 'auto', 'important');
+        el.style.setProperty('left', 'auto', 'important');
+        el.style.setProperty('transform', 'none', 'important');
+        el.style.setProperty('width', 'auto', 'important');
+        el.style.setProperty('margin', '0', 'important');
+        el.style.setProperty('padding', '8px 14px', 'important');
+        el.style.setProperty('border-radius', '999px', 'important');
+        el.style.setProperty('font-size', '11px', 'important');
+        el.style.setProperty('line-height', '1.2', 'important');
+        el.style.setProperty('white-space', 'nowrap', 'important');
+        el.style.setProperty('z-index', '99999', 'important');
       });
     }
 
-    applyFix();
-    new MutationObserver(applyFix).observe(document.body, {
+    alignXRButton();
+    window.addEventListener('resize', alignXRButton);
+    new MutationObserver(alignXRButton).observe(document.body, {
       childList: true,
       subtree: true,
       characterData: true,
