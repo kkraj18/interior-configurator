@@ -121,19 +121,17 @@
     }
 
     function positionXRButton(el) {
-      Object.assign(el.style, {
-        position: 'fixed',
-        top: '88px',        // keeps it below "ESTIMATED PACKAGE"
-        right: '16px',
-        bottom: 'auto',
-        left: 'auto',
-        transform: 'none',
-        width: 'auto',
-        padding: '8px 14px',
-        borderRadius: '999px',
-        fontSize: '11px',
-        zIndex: '99999',    // stays above UI panels
-      });
+      el.style.setProperty('position', 'fixed', 'important');
+      el.style.setProperty('top', '96px', 'important');
+      el.style.setProperty('right', '16px', 'important');
+      el.style.setProperty('bottom', 'auto', 'important');
+      el.style.setProperty('left', 'auto', 'important');
+      el.style.setProperty('transform', 'none', 'important');
+      el.style.setProperty('width', 'auto', 'important');
+      el.style.setProperty('padding', '8px 14px', 'important');
+      el.style.setProperty('border-radius', '999px', 'important');
+      el.style.setProperty('font-size', '11px', 'important');
+      el.style.setProperty('z-index', '99999', 'important');
     }
 
     function applyFix() {
@@ -143,8 +141,7 @@
     }
 
     applyFix();
-    const observer = new MutationObserver(applyFix);
-    observer.observe(document.body, {
+    new MutationObserver(applyFix).observe(document.body, {
       childList: true,
       subtree: true,
       characterData: true,
